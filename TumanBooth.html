@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TumanBooth by ProjectTumandok</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Righteous:wght@400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Righteous', cursive;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 25%, #CD853F 50%, #DEB887 75%, #F4A460 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 30%, rgba(0, 0, 0, 0.05) 50%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .screen {
+            display: none;
+            background: linear-gradient(145deg, #FFF8DC 0%, #FFFACD 50%, #F5F5DC 100%);
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 60px rgba(139, 69, 19, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                0 0 0 3px rgba(210, 105, 30, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(139, 69, 19, 0.2);
+            position: relative;
+        }
+
+        .screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 20px,
+                    rgba(139, 69, 19, 0.02) 20px,
+                    rgba(139, 69, 19, 0.02) 40px
+                );
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .screen > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px 0;
+        }
+
+        .logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            background: linear-gradient(45deg, #8B4513, #D2691E, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(139, 69, 19, 0.3);
+            filter: drop-shadow(2px 2px 4px rgba(139, 69, 19, 0.3));
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #D2691E 0%, #FF8C00 50%, #DAA520 100%);
+            color: #FFF8DC;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-family: 'Righteous', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 
+                0 8px 25px rgba(210, 105, 30, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 0 2px rgba(139, 69, 19, 0.2);
+            min-width: 160px;
+            text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.5);
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 12px 35px rgba(210, 105, 30, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4),
+                0 0 0 2px rgba(139, 69, 19, 0.3);
+            background: linear-gradient(45deg, #FF8C00 0%, #DAA520 50%, #D2691E 100%);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #8B4513 0%, #A0522D 50%, #CD853F 100%);
+            box-shadow: 
+                0 8px 25px rgba(139, 69, 19, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 0 0 2px rgba(160, 82, 45, 0.2);
+            color: #FFF8DC;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 
+                0 12px 35px rgba(139, 69, 19, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 0 2px rgba(160, 82, 45, 0.3);
+            background: linear-gradient(45deg, #A0522D 0%, #CD853F 50%, #8B4513 100%);
+        }
+
+        .admin-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #8B4513, #A0522D);
+            color: #FFF8DC;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 
+                0 4px 15px rgba(139, 69, 19, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .admin-toggle:hover {
+            background: linear-gradient(45deg, #A0522D, #8B4513);
+            transform: translateY(-1px);
+            box-shadow: 
+                0 6px 20px rgba(139, 69, 19, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .welcome-customizer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #8B4513;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #D2691E;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #FFFACD, #FFF8DC);
+            color: #8B4513;
+            box-shadow: 
+                inset 2px 2px 5px rgba(139, 69, 19, 0.1),
+                0 2px 5px rgba(210, 105, 30, 0.2);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #FF8C00;
+            background: linear-gradient(145deg, #FFF8DC, #FFFACD);
+            box-shadow: 
+                inset 2px 2px 5px rgba(139, 69, 19, 0.15),
+                0 0 0 3px rgba(255, 140, 0, 0.2),
+                0 4px 10px rgba(210, 105, 30, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .template-editor {
+            background: linear-gradient(145deg, #F5DEB3 0%, #DEB887 50%, #D2B48C 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid rgba(139, 69, 19, 0.2);
+            box-shadow: 
+                0 8px 25px rgba(139, 69, 19, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .template-editor::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 30px,
+                    rgba(139, 69, 19, 0.03) 30px,
+                    rgba(139, 69, 19, 0.03) 60px
+                );
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 200px;
+            height: 600px;
+            background: linear-gradient(145deg, #FFF8DC, #FFFACD);
+            border: 3px solid #D2691E;
+            margin: 10px auto;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 20px rgba(139, 69, 19, 0.3),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -2px 0 rgba(139, 69, 19, 0.2);
+        }
+
+        .photo-frame {
+            position: absolute;
+            border: 3px solid #FF8C00;
+            background: linear-gradient(145deg, rgba(255, 140, 0, 0.1), rgba(210, 105, 30, 0.1));
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #8B4513;
+            user-select: none;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 2px 8px rgba(139, 69, 19, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .photo-frame.selected {
+            border-color: #DAA520;
+            background: linear-gradient(145deg, rgba(218, 165, 32, 0.2), rgba(255, 140, 0, 0.2));
+            box-shadow: 
+                0 0 15px rgba(218, 165, 32, 0.6),
+                0 4px 12px rgba(139, 69, 19, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .camera-container {
+            text-align: center;
+            position: relative;
+        }
+
+        #video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .countdown {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b6b;
+            text-shadow: 3px 3px 0px #333;
+            z-index: 100;
+            display: none;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .photo-item.selected {
+            border: 4px solid #DAA520;
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 20px rgba(218, 165, 32, 0.6),
+                0 8px 25px rgba(139, 69, 19, 0.3);
+        }
+
+        .print-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .photo-strip-preview {
+            background: linear-gradient(145deg, #F5DEB3 0%, #DEB887 50%, #D2B48C 100%);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 
+                0 10px 30px rgba(139, 69, 19, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .print-controls {
+            background: linear-gradient(145deg, #F5DEB3 0%, #DEB887 50%, #D2B48C 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 
+                0 10px 30px rgba(139, 69, 19, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .control-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(139, 69, 19, 0.2);
+        }
+
+        .control-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .control-section h4 {
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .copy-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .copy-input input {
+            width: 80px;
+            padding: 12px;
+            border: 2px solid #D2691E;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: linear-gradient(145deg, #FFFACD, #FFF8DC);
+            color: #8B4513;
+            box-shadow: 
+                inset 2px 2px 5px rgba(139, 69, 19, 0.1),
+                0 2px 5px rgba(210, 105, 30, 0.2);
+        }
+
+        .copy-input label {
+            font-weight: bold;
+            color: #8B4513;
+            min-width: 120px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(145deg, #D2B48C, #CD853F);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            box-shadow: 
+                inset 0 2px 4px rgba(139, 69, 19, 0.2),
+                0 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #D2691E, #FF8C00, #DAA520);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 
+                0 0 10px rgba(255, 140, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .welcome-customizer {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .print-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            
+            .canvas-container {
+                width: 150px;
+                height: 450px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.success {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+        }
+
+        .notification.error {
+            background: linear-gradient(45deg, #f44336, #da190b);
+        }
+
+        .frame-controls {
+            background: linear-gradient(145deg, #FFF8DC, #FFFACD);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 2px solid #D2691E;
+            box-shadow: 
+                0 4px 15px rgba(139, 69, 19, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .frame-controls h4 {
+            margin-bottom: 15px;
+            color: #8B4513;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .frame-controls .form-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .frame-controls input[type="range"] {
+            flex: 1;
+        }
+
+        .frame-controls span {
+            min-width: 60px;
+            font-weight: bold;
+            color: #666;
+        }
+
+        .filter-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin: 20px 0;
+            height: 60vh;
+        }
+
+        .filter-controls {
+            background: linear-gradient(145deg, #F5DEB3 0%, #DEB887 50%, #D2B48C 100%);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+            border: 2px solid rgba(139, 69, 19, 0.2);
+            box-shadow: 
+                0 8px 25px rgba(139, 69, 19, 0.2),
+                inset 0 2px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .filter-buttons {
+            display: grid;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            text-align: left;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            min-width: auto;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(45deg, #D2691E 0%, #FF8C00 50%, #DAA520 100%);
+            color: #FFF8DC;
+            box-shadow: 
+                0 0 15px rgba(255, 140, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .photo-preview-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-preview-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .photo-preview-item h4 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .filter-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="admin-toggle" onclick="toggleAdmin()">Admin Panel</button>
+    
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="header">
+                <div class="logo" id="eventTitle">TumanBooth</div>
+                <div class="subtitle" id="eventSubtitle">by ProjectTumandok</div>
+                <div id="welcomeText">Welcome to your photo experience!</div>
+            </div>
+            <div class="controls">
+                <button class="btn" onclick="startPhotoSession()">📸 Start Photo Session</button>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="screen">
+            <div class="header">
+                <div class="logo">Admin Dashboard</div>
+                <div class="subtitle">Customize your photobooth experience</div>
+            </div>
+            
+            <div class="welcome-customizer">
+                <div>
+                    <h3>Welcome Page Settings</h3>
+                    <div class="form-group">
+                        <label>Event Title:</label>
+                        <input type="text" id="titleInput" value="TumanBooth" onchange="updateWelcome()">
+                    </div>
+                    <div class="form-group">
+                        <label>Event Subtitle:</label>
+                        <input type="text" id="subtitleInput" value="by ProjectTumandok" onchange="updateWelcome()">
+                    </div>
+                    <div class="form-group">
+                        <label>Welcome Message:</label>
+                        <textarea id="welcomeInput" onchange="updateWelcome()">Welcome to your photo experience!</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Background Image URL:</label>
+                        <input type="text" id="bgImageInput" placeholder="https://..." onchange="updateBackground()">
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Photo Strip Template</h3>
+                    <div class="template-editor">
+                        <div class="controls">
+                            <button class="btn btn-secondary" onclick="addPhotoFrame()">+ Add Photo Frame</button>
+                            <button class="btn btn-secondary" onclick="resetTemplate()">Reset Template</button>
+                            <button class="btn" onclick="saveSettings()">💾 Save Settings</button>
+                        </div>
+                        <div class="canvas-container" id="templateCanvas">
+                            <!-- Photo frames will be added here -->
+                        </div>
+                        <div id="frameControls" class="frame-controls" style="display: none;">
+                            <h4>Selected Frame Controls</h4>
+                            <div class="form-group">
+                                <label>Width:</label>
+                                <input type="range" id="frameWidth" min="50" max="190" value="170" oninput="resizeSelectedFrame()">
+                                <span id="widthValue">170px</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Height:</label>
+                                <input type="range" id="frameHeight" min="50" max="190" value="170" oninput="resizeSelectedFrame()">
+                                <span id="heightValue">170px</span>
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-secondary" onclick="deleteSelectedFrame()" style="background: linear-gradient(45deg, #e74c3c, #c0392b); margin: 10px 0;">🗑️ Delete Frame</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Background Image:</label>
+                        <input type="file" id="bgImageFile" accept="image/*" onchange="uploadBackground()">
+                        <button class="btn btn-secondary" onclick="clearTemplateBackground()" style="margin-top: 10px; font-size: 0.9rem;">🗑️ Clear Background</button>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="showWelcome()">Back to Welcome</button>
+            </div>
+        </div>
+
+        <!-- Camera Screen -->
+        <div id="cameraScreen" class="screen">
+            <div class="header">
+                <div class="logo">Say Cheese! 📸</div>
+                <div class="subtitle">Get ready for 5 amazing photos</div>
+            </div>
+            
+            <div class="camera-container">
+                <video id="video" autoplay muted></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div class="countdown" id="countdown">3</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="showWelcome()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Photo Selection Screen -->
+        <div id="selectionScreen" class="screen">
+            <div class="header">
+                <div class="logo">Choose Your Best 3! ⭐</div>
+                <div class="subtitle">Select your favorite photos for the strip</div>
+            </div>
+            
+            <div class="photo-grid" id="photoGrid">
+                <!-- Photos will be added here -->
+            </div>
+            
+            <div class="controls">
+                <button class="btn" onclick="showFilterScreen()" id="nextToFiltersBtn" disabled>Next: Apply Filters</button>
+                <button class="btn btn-secondary" onclick="startPhotoSession()">Retake Photos</button>
+            </div>
+        </div>
+
+        <!-- Filter Selection Screen -->
+        <div id="filterScreen" class="screen">
+            <div class="header">
+                <div class="logo">Apply Filters! 🎨</div>
+                <div class="subtitle">Choose filters for your selected photos</div>
+            </div>
+            
+            <div class="filter-container">
+                <div class="filter-controls">
+                    <h3>Available Filters</h3>
+                    <div class="filter-buttons">
+                        <button class="btn btn-secondary filter-btn" data-filter="none" onclick="applyFilter('none')">Original</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="grayscale" onclick="applyFilter('grayscale')">Black & White</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="sepia" onclick="applyFilter('sepia')">Vintage</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="blur" onclick="applyFilter('blur')">Soft Focus</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="brightness" onclick="applyFilter('brightness')">Bright</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="contrast" onclick="applyFilter('contrast')">High Contrast</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="saturate" onclick="applyFilter('saturate')">Vibrant</button>
+                        <button class="btn btn-secondary filter-btn" data-filter="hue-rotate" onclick="applyFilter('hue-rotate')">Color Shift</button>
+                    </div>
+                </div>
+                
+                <div class="photo-preview-grid" id="photoPreviewGrid">
+                    <!-- Filtered photos will be shown here -->
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="btn" onclick="createPhotoStrip()">Create Photo Strip</button>
+                <button class="btn btn-secondary" onclick="showScreen('selectionScreen')">Back to Selection</button>
+            </div>
+        </div>
+
+        <!-- Photo Strip Screen -->
+        <div id="stripScreen" class="screen">
+            <div class="header">
+                <div class="logo">Your Photo Strip! 🎉</div>
+                <div class="subtitle">Ready to print and share</div>
+            </div>
+            
+            <div class="print-layout">
+                <div class="photo-strip-preview" id="photoStripPreview">
+                    <!-- Generated photo strip will appear here -->
+                </div>
+                
+                <div class="print-controls">
+                    <div class="control-section">
+                        <h4>📄 Print Settings</h4>
+                        <div class="copy-input">
+                            <label>Copies:</label>
+                            <input type="number" id="copyCount" value="1" min="1" max="2" onchange="updateCopies()">
+                        </div>
+                        <small style="color: #6c757d; font-size: 0.9rem;">Maximum 2 copies per page. Additional copies will create new pages.</small>
+                    </div>
+                    
+
+                    
+                    <div class="control-section">
+                        <h4>🎬 Actions</h4>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn" onclick="printPhotoStrip()">🖨️ Print Now</button>
+                            <button class="btn btn-secondary" onclick="downloadPhotoStrip()">💾 Download</button>
+                            <button class="btn btn-secondary" onclick="startPhotoSession()">📸 Take More</button>
+                            <button class="btn btn-secondary" onclick="showWelcome()">✅ Finish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentScreen = 'welcomeScreen';
+        let capturedPhotos = [];
+        let selectedPhotos = [];
+        let photoFrames = [];
+        let isAdmin = false;
+        let stream = null;
+        let photoCount = 0;
+        let currentPhotoStrip = null;
+        let selectedFrame = null;
+        let photoFilters = {};
+        let currentFilter = 'none';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            loadSettings();
+            createDefaultTemplate();
+        });
+
+        function initializeApp() {
+            // Initialize IndexedDB for offline storage
+            if ('indexedDB' in window) {
+                const request = indexedDB.open('TumanBoothDB', 1);
+                request.onupgradeneeded = function(e) {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('photoStrips')) {
+                        db.createObjectStore('photoStrips', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!db.objectStoreNames.contains('settings')) {
+                        db.createObjectStore('settings', { keyPath: 'key' });
+                    }
+                };
+            }
+        }
+
+        function toggleAdmin() {
+            isAdmin = !isAdmin;
+            if (isAdmin) {
+                showScreen('adminPanel');
+            } else {
+                showScreen('welcomeScreen');
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            currentScreen = screenId;
+        }
+
+        function showWelcome() {
+            showScreen('welcomeScreen');
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        }
+
+        function updateWelcome() {
+            const title = document.getElementById('titleInput').value;
+            const subtitle = document.getElementById('subtitleInput').value;
+            const welcome = document.getElementById('welcomeInput').value;
+            
+            document.getElementById('eventTitle').textContent = title;
+            document.getElementById('eventSubtitle').textContent = subtitle;
+            document.getElementById('welcomeText').textContent = welcome;
+            
+            saveSettings();
+        }
+
+        function updateBackground() {
+            const bgUrl = document.getElementById('bgImageInput').value;
+            if (bgUrl) {
+                document.body.style.backgroundImage = `url(${bgUrl})`;
+                document.body.style.backgroundSize = 'cover';
+                document.body.style.backgroundPosition = 'center';
+            } else {
+                document.body.style.backgroundImage = '';
+            }
+            saveSettings();
+        }
+
+        function createDefaultTemplate() {
+            const canvas = document.getElementById('templateCanvas');
+            canvas.innerHTML = '';
+            photoFrames = [];
+            
+            // Create 3 vertical photo frames for 2x6 inch strip
+            for (let i = 0; i < 3; i++) {
+                const frame = document.createElement('div');
+                frame.className = 'photo-frame';
+                frame.style.width = '170px';
+                frame.style.height = '170px';
+                frame.style.left = '15px';
+                frame.style.top = `${20 + i * 190}px`;
+                frame.textContent = `Photo ${i + 1}`;
+                frame.dataset.index = i;
+                
+                frame.addEventListener('click', () => selectFrame(frame));
+                frame.addEventListener('mousedown', startDrag);
+                
+                canvas.appendChild(frame);
+                photoFrames.push({
+                    x: 15,
+                    y: 20 + i * 190,
+                    width: 170,
+                    height: 170,
+                    index: i
+                });
+            }
+        }
+
+        function addPhotoFrame() {
+            const canvas = document.getElementById('templateCanvas');
+            const frame = document.createElement('div');
+            frame.className = 'photo-frame';
+            frame.style.width = '150px';
+            frame.style.height = '150px';
+            frame.style.left = '50px';
+            frame.style.top = '50px';
+            frame.textContent = `Photo ${photoFrames.length + 1}`;
+            frame.dataset.index = photoFrames.length;
+            
+            frame.addEventListener('click', () => selectFrame(frame));
+            frame.addEventListener('mousedown', startDrag);
+            
+            canvas.appendChild(frame);
+            photoFrames.push({
+                x: 50,
+                y: 50,
+                width: 150,
+                height: 150,
+                index: photoFrames.length
+            });
+        }
+
+        function resetTemplate() {
+            createDefaultTemplate();
+        }
+
+        function selectFrame(frame) {
+            document.querySelectorAll('.photo-frame').forEach(f => f.classList.remove('selected'));
+            frame.classList.add('selected');
+            selectedFrame = frame;
+            
+            // Show frame controls
+            const controls = document.getElementById('frameControls');
+            controls.style.display = 'block';
+            
+            // Update sliders with current frame size
+            const width = parseInt(frame.style.width);
+            const height = parseInt(frame.style.height);
+            
+            document.getElementById('frameWidth').value = width;
+            document.getElementById('frameHeight').value = height;
+            document.getElementById('widthValue').textContent = width + 'px';
+            document.getElementById('heightValue').textContent = height + 'px';
+        }
+
+        function resizeSelectedFrame() {
+            if (!selectedFrame) return;
+            
+            const width = document.getElementById('frameWidth').value;
+            const height = document.getElementById('frameHeight').value;
+            
+            selectedFrame.style.width = width + 'px';
+            selectedFrame.style.height = height + 'px';
+            
+            document.getElementById('widthValue').textContent = width + 'px';
+            document.getElementById('heightValue').textContent = height + 'px';
+            
+            // Update frame data
+            const index = parseInt(selectedFrame.dataset.index);
+            photoFrames[index].width = parseInt(width);
+            photoFrames[index].height = parseInt(height);
+        }
+
+        function uploadBackground() {
+            const file = document.getElementById('bgImageFile').files[0];
+            if (file) {
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select a valid image file.');
+                    return;
+                }
+                
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB.');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const canvas = document.getElementById('templateCanvas');
+                    const backgroundData = e.target.result;
+                    
+                    // Apply background to template canvas
+                    canvas.style.backgroundImage = `url(${backgroundData})`;
+                    canvas.style.backgroundSize = 'cover';
+                    canvas.style.backgroundPosition = 'center';
+                    
+                    // Store background data for saving
+                    window.templateBackground = backgroundData;
+                    
+                    // Show success message
+                    showNotification('Background uploaded successfully!', 'success');
+                    
+                    // Save settings
+                    saveSettings();
+                };
+                reader.onerror = function() {
+                    alert('Error reading file. Please try again.');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function startDrag(e) {
+            const frame = e.target;
+            const rect = frame.getBoundingClientRect();
+            const canvas = document.getElementById('templateCanvas');
+            const canvasRect = canvas.getBoundingClientRect();
+            
+            const startX = e.clientX - rect.left;
+            const startY = e.clientY - rect.top;
+            
+            function onMouseMove(e) {
+                const newX = e.clientX - canvasRect.left - startX;
+                const newY = e.clientY - canvasRect.top - startY;
+                
+                frame.style.left = Math.max(0, Math.min(newX, canvas.offsetWidth - frame.offsetWidth)) + 'px';
+                frame.style.top = Math.max(0, Math.min(newY, canvas.offsetHeight - frame.offsetHeight)) + 'px';
+                
+                // Update frame data
+                const index = parseInt(frame.dataset.index);
+                photoFrames[index].x = parseInt(frame.style.left);
+                photoFrames[index].y = parseInt(frame.style.top);
+            }
+            
+            function onMouseUp() {
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            }
+            
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        }
+
+        async function startPhotoSession() {
+            showScreen('cameraScreen');
+            capturedPhotos = [];
+            selectedPhotos = [];
+            photoCount = 0;
+            
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { width: 1280, height: 720 } 
+                });
+                document.getElementById('video').srcObject = stream;
+                
+                // Start countdown and photo capture
+                setTimeout(() => {
+                    startCountdown();
+                }, 1000);
+                
+            } catch (error) {
+                alert('Camera access denied. Please allow camera access and try again.');
+                showWelcome();
+            }
+        }
+
+        function startCountdown() {
+            const countdown = document.getElementById('countdown');
+            let count = 3;
+            
+            countdown.style.display = 'block';
+            countdown.textContent = count;
+            playBeep();
+            
+            const countInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdown.textContent = count;
+                    playBeep();
+                } else {
+                    countdown.style.display = 'none';
+                    clearInterval(countInterval);
+                    capturePhoto();
+                }
+            }, 1000);
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            ctx.drawImage(video, 0, 0);
+            
+            // Play shutter sound
+            playShutter();
+            
+            // Flash effect
+            document.body.style.background = 'white';
+            setTimeout(() => {
+                document.body.style.background = '';
+            }, 100);
+            
+            const photoData = canvas.toDataURL('image/jpeg', 0.8);
+            capturedPhotos.push(photoData);
+            photoCount++;
+            
+            // Update progress
+            const progress = (photoCount / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            if (photoCount < 5) {
+                setTimeout(() => {
+                    startCountdown();
+                }, 2000);
+            } else {
+                setTimeout(() => {
+                    showPhotoSelection();
+                }, 1000);
+            }
+        }
+
+        function showPhotoSelection() {
+            showScreen('selectionScreen');
+            const grid = document.getElementById('photoGrid');
+            grid.innerHTML = '';
+            
+            capturedPhotos.forEach((photo, index) => {
+                const photoItem = document.createElement('div');
+                photoItem.className = 'photo-item';
+                photoItem.innerHTML = `<img src="${photo}" alt="Photo ${index + 1}">`;
+                photoItem.addEventListener('click', () => togglePhotoSelection(photoItem, index));
+                grid.appendChild(photoItem);
+            });
+        }
+
+        function togglePhotoSelection(photoItem, index) {
+            if (photoItem.classList.contains('selected')) {
+                photoItem.classList.remove('selected');
+                selectedPhotos = selectedPhotos.filter(i => i !== index);
+            } else if (selectedPhotos.length < 3) {
+                photoItem.classList.add('selected');
+                selectedPhotos.push(index);
+            }
+            
+            document.getElementById('nextToFiltersBtn').disabled = selectedPhotos.length !== 3;
+        }
+
+        function showFilterScreen() {
+            if (selectedPhotos.length !== 3) return;
+            
+            showScreen('filterScreen');
+            
+            // Initialize filters for selected photos
+            selectedPhotos.forEach(photoIndex => {
+                if (!photoFilters[photoIndex]) {
+                    photoFilters[photoIndex] = 'none';
+                }
+            });
+            
+            updatePhotoPreview();
+        }
+
+        function updatePhotoPreview() {
+            const grid = document.getElementById('photoPreviewGrid');
+            grid.innerHTML = '';
+            
+            selectedPhotos.forEach((photoIndex, i) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'photo-preview-item';
+                
+                const img = document.createElement('img');
+                img.src = capturedPhotos[photoIndex];
+                img.style.filter = getFilterCSS(photoFilters[photoIndex] || 'none');
+                
+                previewItem.innerHTML = `
+                    <h4>Photo ${i + 1}</h4>
+                    <div style="margin-bottom: 10px;">${img.outerHTML}</div>
+                    <div style="font-size: 0.8rem; color: #666;">Filter: ${getFilterName(photoFilters[photoIndex] || 'none')}</div>
+                `;
+                
+                previewItem.addEventListener('click', () => selectPhotoForFilter(photoIndex));
+                
+                grid.appendChild(previewItem);
+            });
+        }
+
+        function selectPhotoForFilter(photoIndex) {
+            // Highlight selected photo and apply current filter
+            photoFilters[photoIndex] = currentFilter;
+            updatePhotoPreview();
+        }
+
+        function applyFilter(filterType) {
+            currentFilter = filterType;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-filter="${filterType}"]`).classList.add('active');
+            
+            // Apply to all selected photos if none specifically selected
+            selectedPhotos.forEach(photoIndex => {
+                photoFilters[photoIndex] = filterType;
+            });
+            
+            updatePhotoPreview();
+        }
+
+        function getFilterCSS(filterType) {
+            const filters = {
+                'none': 'none',
+                'grayscale': 'grayscale(100%)',
+                'sepia': 'sepia(100%)',
+                'blur': 'blur(1px)',
+                'brightness': 'brightness(1.3)',
+                'contrast': 'contrast(1.5)',
+                'saturate': 'saturate(1.8)',
+                'hue-rotate': 'hue-rotate(90deg)'
+            };
+            return filters[filterType] || 'none';
+        }
+
+        function getFilterName(filterType) {
+            const names = {
+                'none': 'Original',
+                'grayscale': 'Black & White',
+                'sepia': 'Vintage',
+                'blur': 'Soft Focus',
+                'brightness': 'Bright',
+                'contrast': 'High Contrast',
+                'saturate': 'Vibrant',
+                'hue-rotate': 'Color Shift'
+            };
+            return names[filterType] || 'Original';
+        }
+
+        function applyFilterToCanvas(ctx, img, x, y, width, height, filterType) {
+            // Create temporary canvas for filter application
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = width;
+            tempCanvas.height = height;
+            
+            // Draw image to temp canvas
+            tempCtx.drawImage(img, 0, 0, width, height);
+            
+            // Apply filter based on type
+            const imageData = tempCtx.getImageData(0, 0, width, height);
+            const data = imageData.data;
+            
+            switch(filterType) {
+                case 'grayscale':
+                    for (let i = 0; i < data.length; i += 4) {
+                        const gray = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+                        data[i] = gray;
+                        data[i + 1] = gray;
+                        data[i + 2] = gray;
+                    }
+                    break;
+                case 'sepia':
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        data[i] = Math.min(255, (r * 0.393) + (g * 0.769) + (b * 0.189));
+                        data[i + 1] = Math.min(255, (r * 0.349) + (g * 0.686) + (b * 0.168));
+                        data[i + 2] = Math.min(255, (r * 0.272) + (g * 0.534) + (b * 0.131));
+                    }
+                    break;
+                case 'brightness':
+                    for (let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.3);
+                        data[i + 1] = Math.min(255, data[i + 1] * 1.3);
+                        data[i + 2] = Math.min(255, data[i + 2] * 1.3);
+                    }
+                    break;
+                case 'contrast':
+                    const factor = 1.5;
+                    for (let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, Math.max(0, factor * (data[i] - 128) + 128));
+                        data[i + 1] = Math.min(255, Math.max(0, factor * (data[i + 1] - 128) + 128));
+                        data[i + 2] = Math.min(255, Math.max(0, factor * (data[i + 2] - 128) + 128));
+                    }
+                    break;
+                case 'saturate':
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+                        data[i] = Math.min(255, gray + 1.8 * (r - gray));
+                        data[i + 1] = Math.min(255, gray + 1.8 * (g - gray));
+                        data[i + 2] = Math.min(255, gray + 1.8 * (b - gray));
+                    }
+                    break;
+            }
+            
+            tempCtx.putImageData(imageData, 0, 0);
+            ctx.drawImage(tempCanvas, x, y);
+        }
+
+        function createPhotoStrip() {
+            if (selectedPhotos.length !== 3) return;
+            
+            showScreen('stripScreen');
+            
+            const stripCanvas = document.createElement('canvas');
+            const ctx = stripCanvas.getContext('2d');
+            
+            // 2x6 inch at 300 DPI = 600x1800 pixels
+            stripCanvas.width = 600;
+            stripCanvas.height = 1800;
+            
+            // White background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+            
+            let loadedImages = 0;
+            const totalImages = selectedPhotos.length + (window.templateBackground ? 1 : 0);
+            
+            // If no background, start with 0, otherwise wait for background
+            if (!window.templateBackground) {
+                loadPhotosToStrip();
+            } else {
+                // Load template background first if exists
+                const bgImg = new Image();
+                bgImg.onload = function() {
+                    ctx.drawImage(bgImg, 0, 0, stripCanvas.width, stripCanvas.height);
+                    loadedImages++;
+                    loadPhotosToStrip();
+                };
+                bgImg.onerror = function() {
+                    console.log('Background image failed to load, continuing without it');
+                    loadPhotosToStrip();
+                };
+                bgImg.src = window.templateBackground;
+            }
+            
+            function loadPhotosToStrip() {
+                // Add photos based on template with filters
+                selectedPhotos.forEach((photoIndex, i) => {
+                    if (i < photoFrames.length) {
+                        const frame = photoFrames[i];
+                        const img = new Image();
+                        img.onload = function() {
+                            const scaleX = stripCanvas.width / 200; // Scale from template to print size
+                            const scaleY = stripCanvas.height / 600;
+                            
+                            const x = frame.x * scaleX;
+                            const y = frame.y * scaleY;
+                            const width = frame.width * scaleX;
+                            const height = frame.height * scaleY;
+                            
+                            const filterType = photoFilters[photoIndex] || 'none';
+                            
+                            // Save current context state
+                            ctx.save();
+                            
+                            if (filterType === 'none' || filterType === 'blur') {
+                                if (filterType === 'blur') {
+                                    ctx.filter = 'blur(2px)';
+                                }
+                                ctx.drawImage(img, x, y, width, height);
+                                ctx.filter = 'none';
+                            } else {
+                                applyFilterToCanvas(ctx, img, x, y, width, height, filterType);
+                            }
+                            
+                            // Restore context state
+                            ctx.restore();
+                            
+                            loadedImages++;
+                            
+                            // Check if all photos are loaded
+                            if (loadedImages >= selectedPhotos.length) {
+                                finalizePrintStrip();
+                            }
+                        };
+                        img.onerror = function() {
+                            console.error('Failed to load photo:', photoIndex);
+                            loadedImages++;
+                            if (loadedImages >= selectedPhotos.length) {
+                                finalizePrintStrip();
+                            }
+                        };
+                        img.src = capturedPhotos[photoIndex];
+                    }
+                });
+            }
+            
+            function finalizePrintStrip() {
+                // Add branding
+                ctx.fillStyle = '#8B4513';
+                ctx.font = 'bold 32px Arial';
+                ctx.textAlign = 'center';
+                ctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+                ctx.shadowBlur = 2;
+                ctx.shadowOffsetX = 1;
+                ctx.shadowOffsetY = 1;
+                ctx.fillText('TumanBooth', stripCanvas.width / 2, stripCanvas.height - 50);
+                
+                // Reset shadow
+                ctx.shadowColor = 'transparent';
+                ctx.shadowBlur = 0;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                
+                currentPhotoStrip = stripCanvas.toDataURL('image/png', 1.0); // No compression
+                
+                // Display the final strip
+                displayFinalStrip();
+                
+                savePhotoStrip();
+            }
+        }
+
+        function displayFinalStrip() {
+            const previewContainer = document.getElementById('photoStripPreview');
+            previewContainer.innerHTML = `
+                <div style="display: flex; justify-content: center; align-items: center; min-height: 500px;">
+                    <img src="${currentPhotoStrip}" style="width: auto; height: 500px; border-radius: 15px; border: 2px solid #dee2e6; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                </div>
+                <div style="text-align: center; margin-top: 15px; color: #666; font-size: 0.9rem;">
+                    Final photo strip with custom template and background
+                </div>
+            `;
+        }
+
+        function updateCopies() {
+            const copies = parseInt(document.getElementById('copyCount').value);
+            if (copies > 2) {
+                document.getElementById('copyCount').value = 2;
+                return;
+            }
+            // No need to recreate layout - just update the copy count for printing
+        }
+
+        function createPrintPDF(copies) {
+            return new Promise((resolve) => {
+                const printCanvas = document.createElement('canvas');
+                const ctx = printCanvas.getContext('2d');
+                
+                // 4x6 inch at 300 DPI
+                printCanvas.width = 1200; // 4 inches at 300 DPI
+                printCanvas.height = 1800; // 6 inches at 300 DPI
+                
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, printCanvas.width, printCanvas.height);
+                
+                const img = new Image();
+                img.onload = function() {
+                    if (copies === 1) {
+                        // Single strip centered
+                        const stripWidth = 600; // 2 inches at 300 DPI
+                        const stripHeight = 1800; // 6 inches at 300 DPI
+                        const x = (printCanvas.width - stripWidth) / 2;
+                        
+                        ctx.drawImage(img, x, 0, stripWidth, stripHeight);
+                    } else if (copies === 2) {
+                        // Two strips side by side
+                        const stripWidth = 600; // 2 inches each
+                        const stripHeight = 1800; // 6 inches
+                        
+                        ctx.drawImage(img, 0, 0, stripWidth, stripHeight);
+                        ctx.drawImage(img, stripWidth, 0, stripWidth, stripHeight);
+                    }
+                    
+                    const printDataURL = printCanvas.toDataURL('image/png', 1.0);
+                    resolve(printDataURL);
+                };
+                img.src = currentPhotoStrip;
+            });
+        }
+
+
+
+        async function printPhotoStrip() {
+            if (!currentPhotoStrip) return;
+            
+            const copies = parseInt(document.getElementById('copyCount').value) || 1;
+            
+            try {
+                const printImageData = await createPrintPDF(copies);
+                
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html>
+                        <head>
+                            <title>TumanBooth Photo Strip - 4x6 Print</title>
+                            <style>
+                                body { 
+                                    margin: 0; 
+                                    padding: 0; 
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    min-height: 100vh;
+                                    background: white;
+                                }
+                                img { 
+                                    max-width: 100%; 
+                                    max-height: 100vh;
+                                    object-fit: contain;
+                                }
+                                @media print {
+                                    @page { 
+                                        margin: 0; 
+                                        size: 4in 6in portrait; 
+                                    }
+                                    body { 
+                                        margin: 0; 
+                                        width: 4in;
+                                        height: 6in;
+                                    }
+                                    img {
+                                        width: 4in;
+                                        height: 6in;
+                                        object-fit: contain;
+                                    }
+                                }
+                            </style>
+                        </head>
+                        <body>
+                            <img src="${printImageData}" alt="TumanBooth Photo Strip 4x6 - ${copies} ${copies === 1 ? 'copy' : 'copies'}">
+                        </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                
+                // Wait a moment for the image to load, then print
+                setTimeout(() => {
+                    printWindow.print();
+                }, 500);
+                
+            } catch (error) {
+                console.error('Error creating print layout:', error);
+                showNotification('Error preparing print layout', 'error');
+            }
+        }
+
+        async function downloadPhotoStrip() {
+            if (!currentPhotoStrip) return;
+            
+            const copies = parseInt(document.getElementById('copyCount').value) || 1;
+            
+            try {
+                let downloadData;
+                if (copies === 1) {
+                    // Download original strip for single copy
+                    downloadData = currentPhotoStrip;
+                } else {
+                    // Create layout for multiple copies
+                    downloadData = await createPrintPDF(copies);
+                }
+                
+                const link = document.createElement('a');
+                link.download = `TumanBooth_Strip_${copies}copy_${Date.now()}.png`;
+                link.href = downloadData;
+                link.click();
+                
+                showNotification(`Downloaded ${copies} ${copies === 1 ? 'copy' : 'copies'} successfully!`, 'success');
+                
+            } catch (error) {
+                console.error('Error creating download:', error);
+                showNotification('Error preparing download', 'error');
+            }
+        }
+
+        function savePhotoStrip() {
+            if (!currentPhotoStrip) return;
+            
+            // Save to IndexedDB
+            if ('indexedDB' in window) {
+                const request = indexedDB.open('TumanBoothDB', 1);
+                request.onsuccess = function(e) {
+                    const db = e.target.result;
+                    const transaction = db.transaction(['photoStrips'], 'readwrite');
+                    const store = transaction.objectStore('photoStrips');
+                    
+                    store.add({
+                        timestamp: Date.now(),
+                        photoStrip: currentPhotoStrip,
+                        selectedPhotos: selectedPhotos.map(i => capturedPhotos[i])
+                    });
+                };
+            }
+            
+
+        }
+
+
+
+        function saveSettings() {
+            if (!('indexedDB' in window)) {
+                // Fallback to localStorage
+                const settings = {
+                    title: document.getElementById('titleInput').value,
+                    subtitle: document.getElementById('subtitleInput').value,
+                    welcome: document.getElementById('welcomeInput').value,
+                    background: document.getElementById('bgImageInput').value,
+                    templateBackground: window.templateBackground || null,
+                    template: photoFrames
+                };
+                localStorage.setItem('tumanBoothSettings', JSON.stringify(settings));
+                showNotification('Settings saved successfully!', 'success');
+                return;
+            }
+            
+            const settings = {
+                title: document.getElementById('titleInput').value,
+                subtitle: document.getElementById('subtitleInput').value,
+                welcome: document.getElementById('welcomeInput').value,
+                background: document.getElementById('bgImageInput').value,
+                templateBackground: window.templateBackground || null,
+                template: photoFrames
+            };
+            
+            const request = indexedDB.open('TumanBoothDB', 1);
+            request.onsuccess = function(e) {
+                const db = e.target.result;
+                const transaction = db.transaction(['settings'], 'readwrite');
+                const store = transaction.objectStore('settings');
+                
+                const putRequest = store.put({ key: 'appSettings', value: settings });
+                putRequest.onsuccess = function() {
+                    showNotification('Settings saved successfully!', 'success');
+                };
+                putRequest.onerror = function() {
+                    showNotification('Error saving settings!', 'error');
+                };
+            };
+            request.onerror = function() {
+                showNotification('Database error!', 'error');
+            };
+        }
+
+        function loadSettings() {
+            // Try localStorage first as fallback
+            if (!('indexedDB' in window)) {
+                const savedSettings = localStorage.getItem('tumanBoothSettings');
+                if (savedSettings) {
+                    try {
+                        const settings = JSON.parse(savedSettings);
+                        applyLoadedSettings(settings);
+                    } catch (e) {
+                        console.error('Error parsing saved settings:', e);
+                    }
+                }
+                return;
+            }
+            
+            const request = indexedDB.open('TumanBoothDB', 1);
+            request.onsuccess = function(e) {
+                const db = e.target.result;
+                const transaction = db.transaction(['settings'], 'readonly');
+                const store = transaction.objectStore('settings');
+                
+                const getRequest = store.get('appSettings');
+                getRequest.onsuccess = function() {
+                    if (getRequest.result) {
+                        const settings = getRequest.result.value;
+                        applyLoadedSettings(settings);
+                    } else {
+                        // Try localStorage as fallback
+                        const savedSettings = localStorage.getItem('tumanBoothSettings');
+                        if (savedSettings) {
+                            try {
+                                const settings = JSON.parse(savedSettings);
+                                applyLoadedSettings(settings);
+                            } catch (e) {
+                                console.error('Error parsing saved settings:', e);
+                            }
+                        }
+                    }
+                };
+            };
+            request.onerror = function() {
+                // Fallback to localStorage
+                const savedSettings = localStorage.getItem('tumanBoothSettings');
+                if (savedSettings) {
+                    try {
+                        const settings = JSON.parse(savedSettings);
+                        applyLoadedSettings(settings);
+                    } catch (e) {
+                        console.error('Error parsing saved settings:', e);
+                    }
+                }
+            };
+        }
+
+        function applyLoadedSettings(settings) {
+            document.getElementById('titleInput').value = settings.title || 'TumanBooth';
+            document.getElementById('subtitleInput').value = settings.subtitle || 'by ProjectTumandok';
+            document.getElementById('welcomeInput').value = settings.welcome || 'Welcome to your photo experience!';
+            document.getElementById('bgImageInput').value = settings.background || '';
+            
+            // Load template background if exists
+            if (settings.templateBackground) {
+                window.templateBackground = settings.templateBackground;
+                const canvas = document.getElementById('templateCanvas');
+                canvas.style.backgroundImage = `url(${settings.templateBackground})`;
+                canvas.style.backgroundSize = 'cover';
+                canvas.style.backgroundPosition = 'center';
+            }
+            
+            // Load template frames
+            if (settings.template && settings.template.length > 0) {
+                photoFrames = settings.template;
+                recreateTemplateFromData();
+            }
+            
+            updateWelcome();
+            updateBackground();
+        }
+
+        function clearTemplateBackground() {
+            const canvas = document.getElementById('templateCanvas');
+            canvas.style.backgroundImage = '';
+            window.templateBackground = null;
+            document.getElementById('bgImageFile').value = '';
+            showNotification('Background cleared successfully!', 'success');
+            saveSettings();
+        }
+
+        function deleteSelectedFrame() {
+            if (!selectedFrame) {
+                showNotification('Please select a frame to delete', 'error');
+                return;
+            }
+            
+            const index = parseInt(selectedFrame.dataset.index);
+            
+            // Remove from DOM
+            selectedFrame.remove();
+            
+            // Remove from photoFrames array
+            photoFrames.splice(index, 1);
+            
+            // Update remaining frame indices
+            const remainingFrames = document.querySelectorAll('.photo-frame');
+            remainingFrames.forEach((frame, newIndex) => {
+                frame.dataset.index = newIndex;
+                frame.textContent = `Photo ${newIndex + 1}`;
+                photoFrames[newIndex].index = newIndex;
+            });
+            
+            // Hide frame controls
+            document.getElementById('frameControls').style.display = 'none';
+            selectedFrame = null;
+            
+            showNotification('Frame deleted successfully!', 'success');
+            saveSettings();
+        }
+
+        function recreateTemplateFromData() {
+            const canvas = document.getElementById('templateCanvas');
+            canvas.innerHTML = '';
+            
+            photoFrames.forEach((frameData, index) => {
+                const frame = document.createElement('div');
+                frame.className = 'photo-frame';
+                frame.style.width = frameData.width + 'px';
+                frame.style.height = frameData.height + 'px';
+                frame.style.left = frameData.x + 'px';
+                frame.style.top = frameData.y + 'px';
+                frame.textContent = `Photo ${index + 1}`;
+                frame.dataset.index = index;
+                
+                frame.addEventListener('click', () => selectFrame(frame));
+                frame.addEventListener('mousedown', startDrag);
+                
+                canvas.appendChild(frame);
+            });
+        }
+
+        function showNotification(message, type = 'success') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(n => n.remove());
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function playBeep() {
+            // Create audio context for beep sound
+            if ('AudioContext' in window || 'webkitAudioContext' in window) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioContext();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+
+        function playShutter() {
+            // Create shutter sound effect
+            if ('AudioContext' in window || 'webkitAudioContext' in window) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioContext();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.frequency.value = 1000;
+                oscillator.type = 'square';
+                gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.05);
+            }
+        }
+
+        // Handle page visibility for camera cleanup
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+        });
+
+        // Handle beforeunload for cleanup
+        window.addEventListener('beforeunload', function() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9682fc7cb0e1a99f',t:'MTc1NDAyNjY3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
